@@ -7,6 +7,14 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+- **`heimdall-daemon` no longer crashes at start on macOS 27.3.** The inventory
+  adapter's CPU lookup went through gopsutil v4.26.5, which read the `pmgr`
+  `voltage-states5-sram` IORegistry property without checking it. That property is
+  missing on macOS 27.3, so the daemon crashed with a SIGSEGV before sending any
+  metrics. gopsutil is bumped to v4.26.11, which returns an error instead, and the
+  CPU model is still reported. Closes #160.
+
 ## [2.7.3] - 2026-07-03
 
 ### Fixed
