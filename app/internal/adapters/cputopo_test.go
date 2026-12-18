@@ -12,11 +12,11 @@ import (
 
 func TestTypesFromCounts(t *testing.T) {
 	cases := []struct {
-		name           string
-		p, e, total    int
-		eFirst         bool
-		want           []int
-		ok             bool
+		name        string
+		p, e, total int
+		eFirst      bool
+		want        []int
+		ok          bool
 	}{
 		{"m3max e-first", 12, 4, 16, true,
 			[]int{coreEff, coreEff, coreEff, coreEff,
@@ -42,12 +42,12 @@ func TestTypesFromCounts(t *testing.T) {
 
 func TestTypesFromRanges(t *testing.T) {
 	cases := []struct {
-		name       string
-		perf, eff  string
-		total      int
-		wantPerf   []int // indices expected to be performance
-		wantEff    []int
-		ok         bool
+		name      string
+		perf, eff string
+		total     int
+		wantPerf  []int // indices expected to be performance
+		wantEff   []int
+		ok        bool
 	}{
 		{"alder lake", "0-15", "16-23", 24,
 			seq(0, 15), seq(16, 23), true},
