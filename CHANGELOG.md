@@ -7,6 +7,8 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [2.7.7] - 2026-12-18
+
 ### Fixed
 - **`heimdall-daemon` no longer crashes at start on macOS 27.3.** The inventory
   adapter's CPU lookup went through gopsutil v4.26.5, which read the `pmgr`
@@ -14,6 +16,9 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   missing on macOS 27.3, so the daemon crashed with a SIGSEGV before sending any
   metrics. gopsutil is bumped to v4.26.11, which returns an error instead, and the
   CPU model is still reported. Closes #160.
+- **`cpu.freq` is correct on Apple M4 and later.** The same gopsutil bump reads the
+  M4+ clock as kHz. v4.26.5 read it as Hz and reported about 4 MHz, so expect
+  a one-time jump to the real value (about 4,500 MHz) in dashboards and history.
 
 ## [2.7.3] - 2026-07-03
 
@@ -884,7 +889,8 @@ dashboard, streaming over mTLS gRPC.
 - Install script, release script, and release workflow.
 - Modality start guides and reference docs.
 
-[Unreleased]: https://github.com/kinncj/Heimdall/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/kinncj/Heimdall/compare/v2.7.7...HEAD
+[2.7.7]: https://github.com/kinncj/Heimdall/compare/v2.7.6...v2.7.7
 [2.1.0]: https://github.com/kinncj/Heimdall/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/kinncj/Heimdall/compare/v1.6.0...v2.0.0
 [1.6.0]: https://github.com/kinncj/Heimdall/compare/v1.5.2...v1.6.0
