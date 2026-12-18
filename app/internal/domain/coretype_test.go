@@ -53,7 +53,7 @@ func TestCoreGroupsUniformIsNotGrouped(t *testing.T) {
 
 func TestCoreGroupsRejectsBadInput(t *testing.T) {
 	cases := []struct {
-		name              string
+		name               string
 		coreUtil, coreType []float64
 	}{
 		{"empty", nil, nil},
